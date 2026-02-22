@@ -1,0 +1,28 @@
+name: CI with Cache
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache
+          key: cache-431b72b
+
+      - name: prime-cache-431b72b
+        run: |
+          if [ "${{ steps.cache-step.outputs.cache-hit }}" = "true" ]; then
+            echo "Cache hit"
+          else
+            echo "Cache miss"
+          fi
